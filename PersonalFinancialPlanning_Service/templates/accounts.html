@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+    <div class="outer_container_2">
+
+        <div>
+            <button href="#" class="button_1" data-toggle="modal" data-action="create" data-target="#createModal" data-entity="accounts">
+                + Новый счет
+            </button>
+        </div>
+
+        <div class="messages_container">
+            {% if messages %}
+                <ul id="messages">
+                    {% for message in messages %}
+                        <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+
+        <p class="p_text">Количество имеющихся счетов - {{ num_accounts }}</p>
+
+        <table class="table_1">
+            <thead>
+                <tr>
+                    {% for header in headers %}
+                        <th>{{ header }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% if accounts %}
+                    {% for account in accounts %}
+                        <tr>
+                            <td>{{ account.name }}</td>
+                            <td>{{ account.balance }}</td>
+                            <td>{{ account.get_type_display }}</td>
+                            <td>{{ account.comments|default:"Нет комментария" }}</td>
+
+                            <td>
+                                <a href="#" title="Изменить" data-toggle="modal" data-action="edit" data-target="#editModal"
+                                data-entity="accounts" data-id="{{ account.id }}">
+                                    <img src="{% static 'images/edit_icon.png' %}" alt="Иконка редактирования" class="icon_2">
+                                </a>
+                            </td>
+
+                            <td>
+                                <a href="#" title="Удалить" onclick="confirmDelete('accounts', {{ account.id }});">
+                                    <img src="{% static 'images/delete_icon_2.png' %}" alt="Иконка удаления" class="icon_2">
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="{{ headers|length }}">Нет доступных счетов.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+
+    </div>
+
+    <div class="pagination_container">
+        <div style="display: flex; justify-content: center; gap: 10px;">
+            {% if accounts.has_previous %}
+                <a href="?page=1&page_size={{ page_size }}">
+                    <img src="{% static 'images/icon_start.png' %}" alt="Перейти к первой странице" width="20" height="20">
+                </a>
+                <a href="?page={{ accounts.previous_page_number }}&page_size={{ page_size }}">
+                    <img src="{% static 'images/icon_prev.png' %}" alt="Перейти к предыдущей странице" width="20" height="20">
+                </a>
+            {% endif %}
+
+            <p class="p_text">
+                <span>Страница {{ accounts.number }} из {{ accounts.paginator.num_pages }}.</span>
+            </p>
+
+            {% if accounts.has_next %}
+                <a href="?page={{ accounts.next_page_number }}&page_size={{ page_size }}">
+                    <img src="{% static 'images/icon_next.png' %}" alt="Перейти к следующей странице" width="20" height="20">
+                </a>
+                <a href="?page={{ accounts.paginator.num_pages }}&page_size={{ page_size }}">
+                    <img src="{% static 'images/icon_end.png' %}" alt="Перейти к последней странице" width="20" height="20">
+                </a>
+            {% endif %}
+        </div>
+
+        <form method="get" action="">
+            <label for="page_size" class="p_text">Записей на странице</label>
+            <input type="number" class="custom_input" name="page_size" id="page_size" min="1" value="{{ page_size }}" required>
+            <input type="hidden" name="page" value="{{ records.number }}"><br>
+            <button type="submit" class="button_1">Обновить</button>
+        </form>
+    </div>
+
+    <div id="editModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="editModalLabel">
+        {% include 'edit_modal.html' %}
+    </div>
+
+    <div id="createModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="createModalLabel">
+        {% include 'create_modal.html' %}
+    </div>
+
+{% endblock %}

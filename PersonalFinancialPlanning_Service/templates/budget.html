@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+    <div class="outer_container_2">
+        <div style="text-align: center">
+
+            <div class="inner_container_2">
+                <a href="{% url 'budget' prev_year prev_month %}" class="icon">
+                    <img src="{% static 'images/icon_move_back.png' %}" alt="Бюджет на предыдущий месяц" class="icon_3">
+                </a>
+                <div style="margin: 20px 20px 0 20px">
+                    <p class="p_header">{{ month_year }}</p>
+                </div>
+
+                <a href="{% url 'budget' next_year next_month %}" class="icon">
+                    <img src="{% static 'images/icon_move_forward.png' %}" alt="Бюджет на следующий месяц" class="icon_3">
+                </a>
+            </div>
+
+            <div class="messages_container">
+                {% if messages %}
+                    <ul id="messages">
+                        {% for message in messages %}
+                            <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+
+            <div class="inner_container"  style="width: 60%">
+
+                <table class="table_2">
+                    <thead class="table_2_header">
+                        <tr>
+                            {% for header in headers %}
+                                <td>{{ header }}</td>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+
+                    <tbody id="plansTableBody">
+                        {% for plan_type, plans in plans.items %}
+                            {% for plan in plans %}
+                                <tr>
+                                    {% if not plan.category %}
+
+                                        <td class="bold">
+                                            {% if plan_type == 'income' %} Доходы
+                                            {% elif plan_type == 'expense' %} Расходы
+                                            {% elif plan_type == 'final' %} Всего
+                                            {% endif %}
+                                        </td>
+
+                                        {% if plan_type != 'final' %}
+                                            <td colspan="2" id="add-plan-row">
+                                                <a href="#" title="Добавить план" class="create_plan" data-entity="budget" data-budget="{{ budget_id }}" data-type="
+                                                    {% if plan_type == 'income' %} 1
+                                                    {% elif plan_type == 'expense' %} 2
+                                                    {% endif %}">
+                                                    <img src="{% static 'images/create_icon.png' %}" style="width: 15px" alt="Иконка добавления сводки план-факт">
+                                                </a>
+                                            </td>
+                                        {% else %}
+                                            <td colspan="2"></td>
+                                        {% endif %}
+
+                                    {% else %}
+
+                                        <td></td>
+                                        <td colspan="2" style="width: 200px">
+                                            <div class="category-container">
+                                                <span class="category-display
+                                                    {% if plan.category %}
+                                                        {% if plan.category.parent_category == None %}
+                                                            bold
+                                                        {% endif %}">
+                                                        {{ plan.category.name }}
+                                                    {% else %} Категория не выбрана
+                                                    {% endif %}
+                                                </span>
+                                                <label class="category-select-label" style="display: none;">
+                                                    <select class="category-select" >
+                                                        {% for category in categories %}
+                                                            {% if category.type == plan.type %}
+                                                                <option value="{{ category.id }}" {% if category.id == plan.category.id %}selected{% endif %}
+                                                                    {% if category.parent_category == None %} class="bold" {% endif %}>
+                                                                        {{ category.name }}
+                                                                </option>
+                                                            {% endif %}
+                                                        {% endfor %}
+                                                    </select>
+                                                </label>
+                                            </div>
+                                        </td>
+
+                                    {% endif %}
+
+                                    <td style="text-align: center">{{ plan.fact_amount }}</td>
+                                    <td contenteditable="true" class="editable" data-entity="budget" data-plan="{{ plan.id }}"
+                                        id="plan_amount" style="text-align: center">
+                                        {{ plan.plan_amount }}
+                                    </td>
+                                    <td style="text-align: center">{{ plan.difference }}</td>
+                                    {% if plan.category %}
+                                        <td class="action-links">
+                                            <a href="#" title="Удалить" onclick="confirmDelete('budget', {{ plan.id }});">
+                                                <img src="{% static 'images/delete_icon.png' %}" alt="Иконка удаления">
+                                            </a>
+                                        </td>
+                                    {% else %}<td></td>
+                                    {% endif %}
+                                </tr>
+                            {% endfor %}
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+{% endblock %}

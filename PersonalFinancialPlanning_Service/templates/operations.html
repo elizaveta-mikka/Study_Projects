@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+    <div class="outer_container_2">
+
+        <div style="display:flex; gap: 30px">
+            <div>
+                <button href="#" class="button_1" data-toggle="modal" data-action="create" data-target="#createModal" data-entity="operations">
+                    + Новая операция
+                </button>
+            </div>
+
+            <div>
+                <button href="#" class="button_1" data-toggle="modal" data-action="create" data-target="#createModal" data-entity="series_operations">
+                    + Новая серия операций
+                </button>
+            </div>
+        </div>
+
+
+        <div class="table-switcher">
+            <div class="toggle-switch">
+                <input class="custom_radio" type="radio" id="table1" name="table" value="1" {% if current_table == '1' %}checked{% endif %} onclick="switchTable(1)">
+                <label for="table1" class="p_text">Операции</label>
+
+                <input class="custom_radio" type="radio" id="table2" name="table" value="2" {% if current_table == '2' %}checked{% endif %} onclick="switchTable(2)">
+                <label for="table2" class="p_text">Серии операций</label>
+            </div>
+        </div>
+
+        <div id="table1" class="table-container" style="{% if current_table == '1' %}display: block;{% else %}display: none;{% endif %};">
+            <p class="p_text" style="text-align: center">Количество найденных операций - {{ num_records }}</p>
+            <table class="table_1">
+                <thead>
+                    <tr>
+                        {% for header in headers %}
+                            <th>{{ header }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if records %}
+                        {% for record in records %}
+                            <tr>
+                                <td>{{ record.amount }}</td>
+                                <td>{{ record.date_operation }}</td>
+                                <td>{{ record.time_operation }}</td>
+                                <td>{{ record.outgoing_account }}</td>
+                                <td>{{ record.get_type_display }}</td>
+                                <td>{% if record.category %}{{ record.category }}{% endif %}</td>
+                                <td>{% if record.incoming_account %}{{ record.incoming_account }}{% endif %}</td>
+                                <td>
+                                    {% if record.is_completed == 1 %}Выполнено
+                                    {% else %}Выполнение запланировано
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="#" title="Изменить" data-toggle="modal" data-action="edit" data-target="#editModal" data-entity="operations" data-id="{{ record.id }}">
+                                        <img src="{% static 'images/edit_icon.png' %}" alt="Иконка редактирования" class="icon_2">
+                                    </a>
+                                </td>
+                                <td>
+                                    <a href="#" title="Удалить" onclick="confirmDelete('operations', {{ record.id }});">
+                                        <img src="{% static 'images/delete_icon_2.png' %}" alt="Иконка удаления" class="icon_2">
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="{{ headers|length }}">Журнал операций пуст.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+
+        <div id="table2" class="table-container" style="{% if current_table == '2' %}display: block;{% else %}display: none;{% endif %};">
+            <p class="p_text" style="text-align: center">Количество найденных серий операций - {{ num_records }}</p>
+            <table class="table_1">
+                <thead>
+                    <tr>
+                        {% for header in headers %}
+                            <th>{{ header }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if records %}
+                        {% for record in records %}
+                            <tr>
+                                <td>{{ record.start_date }}</td>
+                                <td>{{ record.end_date|default:"Бессрочная" }}</td>
+                                <td>{{ record.ID_basic_operation.time_operation }}</td>
+                                <td>{{ record.get_periodicity_display }}
+                                    {% if record.periodicity == 2 %}
+                                        <ul>
+                                            {% for pattern in record.weekly_pattern.all %}
+                                                <li>{{ pattern }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    {% elif record.periodicity == 3 %}
+                                        <ul>
+                                            {% for pattern in record.monthly_pattern.all %}
+                                                <li>{{ pattern }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    {% endif %}
+                                </td>
+                                <td>{{ record.ID_basic_operation.amount }}</td>
+                                <td>{{ record.ID_basic_operation.get_type_display }}</td>
+                                <td>
+                                    {% if record.type == 3 %}{{ record.ID_basic_operation.incoming_account }}
+                                    {% else %}{{ record.ID_basic_operation.category }}
+                                    {% endif %}
+                                </td>
+                                <td>{{ record.ID_basic_operation.outgoing_account }}</td>
+                                <td>
+                                    <a href="#" title="Изменить" data-toggle="modal" data-action="edit" data-target="#editModal" data-entity="series_operations" data-id="{{ record.id }}">
+                                        <img src="{% static 'images/edit_icon.png' %}" alt="Иконка редактирования" class="icon_2">
+                                    </a>
+                                </td>
+                                <td>
+                                    <a href="#" title="Удалить" onclick="confirmDelete('series_operations', {{ record.id }});">
+                                        <img src="{% static 'images/delete_icon_2.png' %}" alt="Иконка удаления" class="icon_2">
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="{{ headers|length }}">Журнал серий операций пуст.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination_container">
+            <div style="display: flex; justify-content: center; gap: 10px;">
+                {% if records.has_previous %}
+                    <a href="?page=1&page_size={{ page_size }}&table={{ current_table }}">
+                        <img src="{% static 'images/icon_start.png' %}" alt="Перейти к первой странице" class="icon_2">
+                    </a>
+                    <a href="?page={{ records.previous_page_number }}&page_size={{ page_size }}&table={{ current_table }}">
+                        <img src="{% static 'images/icon_prev.png' %}" alt="Перейти к предыдущей странице" class="icon_2">
+                    </a>
+                {% endif %}
+
+                <p class="p_text">
+                    <span>Страница {{ records.number }} из {{ records.paginator.num_pages }}.</span>
+                </p>
+
+                {% if records.has_next %}
+                    <a href="?page={{ records.next_page_number }}&page_size={{ page_size }}&table={{ current_table }}">
+                        <img src="{% static 'images/icon_next.png' %}" alt="Перейти к следующей странице" class="icon_2">
+                    </a>
+                    <a href="?page={{ records.paginator.num_pages }}&page_size={{ page_size }}&table={{ current_table }}">
+                        <img src="{% static 'images/icon_end.png' %}" alt="Перейти к последней странице" class="icon_2">
+                    </a>
+                {% endif %}
+            </div>
+
+            <form method="get" action="">
+                <label for="page_size" class="p_text">Записей на странице:</label>
+                <input type="number" class="custom_input" name="page_size" id="page_size" min="1" value="{{ page_size }}" required>
+                <input type="hidden" name="page" value="{{ records.number }}">
+                <input type="hidden" name="table" value="{{ current_table }}"><br>
+                <button type="submit" class="button_1">Обновить</button>
+            </form>
+        </div>
+
+    </div>
+
+    <div id="editModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="editModalLabel">
+        {% include 'edit_modal.html' %}
+    </div>
+
+    <div id="createModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="createModalLabel">
+        {% include 'create_modal.html' %}
+    </div>
+
+{% endblock %}

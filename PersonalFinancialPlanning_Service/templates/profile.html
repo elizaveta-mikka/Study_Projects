@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+    <div class="outer_container">
+
+        {% if messages %}
+            <ul id="messages">
+                {% for message in messages %}
+                    <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+
+        <div class="inner_profile_container">
+            <p class="p_header" style="font-weight: bold">Текущий пользователь - {{ user.username }}</p>
+            <p class="p_text">Имя: {{ user.first_name|default:"Не указано" }}</p>
+            <p class="p_text">Фамилия: {{ user.last_name|default:"Не указано" }}</p>
+            <p class="p_text">Email: {{ user.email }}</p>
+            <p class="p_text">Дата регистрации: {{ user.date_joined }}</p>
+        </div>
+
+        <div class="button_container">
+            <form action="{% url 'update_profile' %}" method="get">
+                <button type="submit" class="button_1">
+                    Изменить профиль
+                </button>
+            </form>
+
+            <form action="{% url 'change_password' %}" method="get">
+                <button type="submit" class="button_1">
+                    Изменить пароль
+                </button>
+            </form>
+
+            <button class="button_1" type="button" title="Удалить" onclick="confirmDelete('users', {{ user.id }});">
+                Удалить профиль
+            </button>
+
+        </div>
+
+    </div>
+
+{%  endblock %}

@@ -1,0 +1,32 @@
+{% load static %}
+
+<head>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/styles.css' %}">
+    <title></title>
+</head>
+
+<tr>
+    <td></td>
+    <td colspan="2">
+        <label>
+            <select class="category-select" >
+                <option disabled selected>Выберите...</option>
+                    {% if categories %}
+                        {% for category in categories %}
+                            <option value="{{ category.id }}"
+                                {% if not category.parent_category %}
+                                    style="font-weight: bold"
+                                {% endif %}>
+                            {{ category.name }}</option>
+                        {% endfor %}
+                    {% else %}
+                        <option disabled selected>Нет доступных категорий</option>
+                    {% endif %}
+            </select>
+        </label>
+    </td>
+    <td style="text-align: center">0</td>
+    <td contenteditable="true" class="editable" data-entity="budget" id="plan_amount" style="text-align: center">0
+    </td>
+    <td style="text-align: center">0</td>
+</tr>

@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+    <div class="outer_container_2">
+
+        <div>
+            <button class="button_1" data-toggle="modal" data-action="create" data-target="#createModal" data-entity="categories">
+                + Новую категорию
+            </button>
+        </div>
+
+        <div class="messages_container">
+            {% if messages %}
+                <ul id="messages">
+                    {% for message in messages %}
+                        <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+
+        <div class="table_container">
+            {% for category_type, category_list in categories.items %}
+                <div style="text-align: center">
+                    <p class="p_text">
+                        {% if category_type == 'income' %}Доходные категории
+                        {% elif category_type == 'expense' %}Расходные категории
+                        {% endif %}
+                    </p>
+                    <div class="inner_container">
+                        <table class="table_2">
+                            {% if category_list %}
+                                {% for category in category_list %}
+                                    <tr>
+                                        {% if category.parent_category %}
+                                            <td class="editable_td" style="padding-left: 30px;"
+                                                contenteditable="true" data-category="{{ category.id }}" id="name_category">
+                                                {{ category.name }}
+                                            </td>
+
+                                            <td class="action-links" >
+                                                <a href="#" title="Удалить" onclick="confirmDelete('categories', {{ category.id }});">
+                                                    <img src="{% static 'images/delete_icon.png' %}" alt="Иконка удаления">
+                                                </a>
+                                            </td>
+
+                                        {% else %}
+
+                                            <td class="editable_td" style="font-weight: bold"
+                                                data-category="{{ category.id }}" id="name_category" contenteditable="true">
+                                                {{ category.name }}
+                                            </td>
+
+                                            <td class="action-links" >
+                                                <a href="#" title="Создать подкатегорию" class="create_subcategory" data-entity="subcategories"
+                                                    data-category="{{ category.id }}">
+                                                    <img src="{% static 'images/create_icon.png' %}" alt="Иконка создания подкатегории">
+                                                </a>
+
+                                                <a href="#" title="Удалить" onclick="confirmDelete('categories', {{ category.id }});">
+                                                    <img src="{% static 'images/delete_icon.png' %}" alt="Иконка удаления">
+                                                </a>
+                                            </td>
+                                        {% endif %}
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td>Нет категорий</td>
+                                </tr>
+                            {% endif %}
+                        </table>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <div id="editModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="editModalLabel">
+        {% include 'edit_modal.html' %}
+    </div>
+
+    <div id="createModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="createModalLabel">
+        {% include 'create_modal.html' %}
+    </div>
+
+{% endblock %}

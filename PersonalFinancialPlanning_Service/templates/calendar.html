@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load custom_filters %}
+
+{% block content %}
+
+    <div class="outer_container_2">
+        <div style="text-align: center">
+
+            <div class="inner_container_2">
+
+                <a href="{% url 'calendar' prev_year prev_month %}" class="icon">
+                    <img src="{% static 'images/icon_move_back.png' %}" alt="Предыдущий месяц" class="icon_3">
+                </a>
+
+                <div style="margin: 20px 20px 0 20px">
+                    <p class="p_header">{{ month_year }}</p>
+                </div>
+
+                <a href="{% url 'calendar' next_year next_month %}" class="icon">
+                    <img src="{% static 'images/icon_move_forward.png' %}" alt="Следующий месяц" class="icon_3">
+                </a>
+            </div>
+        </div>
+
+        <div class="calendar_container">
+            <table class="calendar_table">
+                <thead>
+                    <tr>
+                        {% for day in days_of_week %}
+                            <th>{{ day }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for week in cal %}
+                        <tr>
+                            {% for day in week %}
+                                {% if day != 0 %}
+                                    <td class="active-day" data-toggle="modal" data-action="view" data-year="{{ year }}" data-month="{{ month }}" data-day="{{ day }}">
+                                        <strong>{{ day }}</strong><br>
+                                        {% if completed_operations|get_item:day %}
+                                            <span class="status-dot completed"></span>
+                                                Выполнено
+                                            <br>
+                                        {% endif %}
+                                        {% if planned_operations|get_item:day %}
+                                            <span class="status-dot planned"></span>
+                                                Запланировано
+                                        {% endif %}
+                                    </td>
+                                {% else %}
+                                    <td class="inactive-day">
+                                    </td>
+                                {% endif %}
+                            {% endfor %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="viewModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="viewModalLabel">
+        {% include 'view_modal.html' %}
+    </div>
+
+{%  endblock %}

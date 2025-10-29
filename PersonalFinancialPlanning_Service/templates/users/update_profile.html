@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+    <div style="text-align: center">
+    <form method="post" class="form_1">
+        {% csrf_token %}
+        <div class="form_container">
+            <input type="hidden" name="next" value="{{ next }}" />
+            {% for f in form %}
+                <label class="p_text" for="{{ f.id_for_label }}">{{ f.label }}</label>
+                {{ f }}
+                {% if f.errors %}
+                    <div class="errorlist">
+                        {% for error in f.errors %}
+                            <p class="error">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+            <p><button type="submit" class="button_1">Обновить профиль</button></p>
+        </div>
+    </form>
+    </div>
+
+{%  endblock %}

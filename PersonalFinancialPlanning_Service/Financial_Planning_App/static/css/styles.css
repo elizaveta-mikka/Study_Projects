@@ -1,0 +1,562 @@
+* {
+    font-family: "Arial Narrow", serif;
+}
+
+body {
+    margin: 0;
+}
+
+a {
+    text-decoration: none !important;
+}
+
+
+/* Общие стили */
+.icon_1 { /* Иконки в шапке */
+    width: 45px;
+    height: 45px;
+    margin: 10px;
+}
+
+.icon_2 { /* Иконки в таблицах */
+    width: 20px;
+    height: 20px;
+    margin: 5px;
+}
+
+.icon_3 {
+    width: 60px;
+    height: 60px;
+    margin: 5px;
+}
+
+.icon_4 {
+    width: 25px;
+    height: 25px;
+}
+
+
+/* Сообщения */
+#messages {
+    list-style-type: none;
+    padding: 0;
+}
+
+.error {
+    color: #f64168;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.success {
+    color: #0f7a58;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+
+/* Заголовок */
+header {
+    background: #f55275;
+    display: flex;
+}
+
+.header_container {
+    display: inline-flex;
+    width: 95%;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 auto;
+}
+
+
+#achieving_fin_goal_amount {
+    display: inline-block;
+    width: 80px;
+}
+
+
+/*Теги-ссылки в заголовке*/
+.a_header{
+    padding: 10px;
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    border: none;
+}
+
+.a_header:hover {
+    padding: 10px;
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+    border: none;
+
+}
+
+/* Контейнеры для элементов */
+.main_container {
+    margin: 50px;
+    padding: 10px;
+    border: 2px solid #61D7A45B;
+    background-color: #61D7A433;
+    border-radius: 10px;
+}
+
+.outer_container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 30px;
+}
+
+.outer_container_2 {
+    margin: 30px;
+    display: block;
+    align-items: center;
+    justify-content: center;
+}
+
+.inner_container {
+    display: inline-grid;
+    place-items: center;
+    border: 5px dotted #00B594;
+    background-color: white;
+    margin: 10px;
+}
+
+.inner_container_2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.inner_container_3 {
+    width: 90%;
+    background-color: white;
+    margin: 30px auto;
+    border: 3px solid #00B594;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: left;
+}
+
+.inner_profile_container {
+    width: 90%;
+    background-color: white;
+    margin: 30px auto;
+    border: 3px solid #00B594;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: left !important;
+}
+
+.button_container {
+    display: inline-grid;
+    place-items: center;
+    margin: 20px;
+}
+
+.calendar_container {
+    width: 80%;
+    display: grid;
+    align-content: center;
+    justify-content: center;
+    background-color: white;
+    margin: 30px auto;
+}
+
+.form_container {
+    display: grid;
+    margin: 0 auto;
+}
+
+.table_container {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 auto;
+}
+
+.pagination_container {
+    width: 100%;
+    display: block;
+    text-align: center;
+}
+
+.title_table {
+    display: grid;
+    align-content: start;
+    justify-content: center;
+}
+
+
+/*Стиль кнопки №1*/
+.button_1 {
+    font-size: 20px;
+    background-color: #FFE100;
+    color: white;
+    font-weight: bold;
+    padding: 10px;
+    border: #FFE100;
+    border-radius: 5px;
+    margin: 0 0 20px 0;
+}
+
+/*Стиль кнопки №1*/
+.button_1:hover {
+    background-color: #F8B718;
+    color: white;
+}
+
+/*Стиль кнопки №2*/
+.btn.btn-primary {
+    font-size: 20px;
+    background-color: #FFE100;
+    color: white;
+    font-weight: bold;
+    padding: 10px;
+    margin-top: 20px;
+    border: #FFE100;
+    border-radius: 5px;
+}
+
+/*Стиль кнопки №1*/
+.btn.btn-primary:hover {
+    background-color: #F8B718;
+    color: white;
+}
+
+/*Стиль заголовка*/
+.header_1 {
+    font-size: 30px;
+    color: #01987c;
+    margin: 30px 30px 0 30px;
+}
+
+/*Стиль формы (страница)*/
+.form_1 {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    display: grid;
+}
+
+.form_1 input {
+    width: 300px;
+    padding: 10px;
+    margin: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+/*Стиль формы (модульное окно)*/
+.form_2 {
+    margin: 0 auto;
+    padding: 10px;
+    display: grid;
+}
+
+/* Стили для элементов модульных окон */
+.form-control {
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.form-control-2 {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 5px;
+}
+
+.form-control-3 {
+    display: flex;
+    justify-content: space-between;
+    margin: 5px;
+}
+
+.form-control-2 input[type="checkbox"], .form-control-2 input[type="radio"],
+.form-control-3 input[type="checkbox"], .form-control-3 input[type="radio"] {
+    accent-color: #FFE100;
+    margin: 10px 15px 10px 0;
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.form-check-input-2 {
+    accent-color: #FFE100;
+    margin: 5px;
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+/* Стиль таблицы № 1 */
+.table_1 {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    border: 3px solid #61D7A45B;
+}
+
+.table_1 th, .table_1 td {
+    padding: 12px;
+    text-align: left;
+}
+
+.table_1 th {
+    background-color: rgba(107, 216, 162, 0.49);
+    color: #333;
+    font-weight: bold;
+}
+
+.table_1 tr {
+    border-bottom: 1px solid #61D7A45B;
+}
+
+.table_1 tr:last-child {
+    border-bottom: none;
+}
+
+.table_1 tbody tr:hover {
+    background-color: rgba(245, 82, 117, 0.24) !important;
+}
+
+.table_1 td {
+    color: rgba(0, 0, 0, 0.7);
+    background-color: white;
+}
+
+/* Стиль таблицы № 2 */
+.table_2 {
+    width: 92%;
+    table-layout: fixed;
+    margin: 30px;
+}
+
+.table_2 th, .table_2 td {
+    text-align: left;
+    height: 30px;
+    padding: 5px;
+    align-items: stretch;
+}
+
+.table_2_header {
+    background-color: rgba(97, 215, 164, 0.49);
+}
+
+
+.table_2 tbody tr:hover {
+    background-color:  rgba(94, 196, 205, 0.13);
+}
+
+.calendar_table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.calendar_table th,
+.calendar_table td {
+    width: calc(100% / 7);
+    box-sizing: border-box;
+    text-align: center;
+    position: relative;
+    border: 3px solid #61D7A45B;
+    height: 80px;
+}
+
+.calendar_table thead {
+    background-color: rgba(97, 215, 164, 0.49);
+    color: white;
+    font-size: 40px !important;
+
+}
+
+.table_financial_goal {
+    align-items: center;
+    margin: 30px auto;
+    width: 90%;
+    background-color: white;
+    table-layout: fixed;
+}
+
+.table_financial_goal tr td {
+    padding: 5px !important;
+}
+
+.bold {
+    font-weight: bold;
+}
+
+
+/* Настройка прозрачности фона при модальном окне */
+.modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Настройка ссылок на редактирование и удаление (появляющихся при наведение) */
+.action-links {
+    display: none;
+}
+
+tr:hover .action-links {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+td:hover .action-links {
+    flex: 1;
+}
+
+tr:hover .action-links img {
+    width: 25px;
+}
+
+.p_header {
+    text-align: center;
+    font-size: 30px;
+    color: #01987c;
+}
+
+.p_text {
+    font-size: 20px;
+    color: #01987c;
+}
+
+
+select {
+    width: 100px;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.category-select-label {
+    display: none;
+}
+
+.category-select {
+    width: 150px;
+}
+
+.editable_td {
+    width: 80% !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.parent-category {
+    font-weight: bold;
+}
+
+#menu-list {
+  position: absolute;
+  top: 80px;
+  left: 0;
+  background-color: rgba(245, 82, 117, 0.8);
+  border: 1px solid white;
+  border-radius: 5px;
+  padding: 10px;
+  list-style: none;
+  margin: 0;
+  z-index: 1000;
+  transition: clip-path 0.3s ease-in-out;
+  clip-path: inset(0 0 100% 0);
+}
+
+#menu-list li {
+  padding: 5px;
+  color: white !important;
+}
+
+#menu-list a {
+  text-decoration: none;
+  color: white;
+}
+
+#menu-list.show {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Стили для шкалы прогресса */
+.progress-bar {
+    background-color: rgba(107, 216, 162, 0.65);
+    border-radius: 15px;
+    width: 100%;
+    height: 20px;
+}
+
+.progress-fill {
+    max-width: 100%;
+    height: 20px;
+    background-color: rgba(15, 122, 88, 0.60);
+    border-radius: 15px;
+    transition: width 0.3s;
+}
+
+.custom_thead {
+    font-weight: bold;
+}
+
+
+li {
+    margin: 10px 0;
+    opacity: 1;
+    transition: opacity 1s ease;
+}
+
+.custom_input {
+    width: 80px;
+    border: 2px solid #01987c;
+    border-radius: 3px;
+}
+
+.custom_radio {
+    accent-color: #0f7a58;
+    margin: 5px;
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.view_container_1 {
+    margin: 10px;
+    background-color: rgba(253, 92, 126, 0.1);
+    border-radius: 5px;
+    border: 2px solid rgba(245, 82, 117, 0.6);
+    padding: 10px;
+}
+
+.view_container_2 {
+    margin: 10px;
+    background-color: rgba(255, 225, 0, 0.1);
+    border-radius: 5px;
+    border: 2px solid rgba(255, 225, 0, 0.6);
+    padding: 10px;
+}
+
+.inactive-day {
+    background-color: rgba(219, 238, 227, 0.49);
+    cursor: default;
+}
+.active-day {
+    cursor: pointer;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.status-dot.completed {
+    background-color: #F55275FF; /* Цвет для "Выполнено" */
+}
+
+.status-dot.planned {
+    background-color: #FFE100FF; /* Цвет для "Запланировано" */
+}

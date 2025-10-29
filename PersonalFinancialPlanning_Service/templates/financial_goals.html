@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load custom_filters %}
+
+{% block content %}
+
+    <div class="outer_container_2">
+
+        <div>
+            <button href="#" class="button_1" data-toggle="modal" data-action="create" data-target="#createModal" data-entity="financial_goals">
+                + Новая финансовая цель
+            </button>
+        </div>
+
+        {% if financial_goals %}
+            {% for fin_goal in financial_goals %}
+
+                <div class="messages_container">
+                    {% if messages %}
+                        <ul id="messages">
+                            {% for message in messages %}
+                                <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+
+                <div class="inner_container_3">
+                    <table class="table_financial_goal">
+                        <tbody>
+                            <tr>
+                                <td></td>
+                                <td style="text-align: right;">
+                                    <a href="#" title="Изменить" data-toggle="modal" data-action="edit" data-target="#editModal"
+                                    data-entity="financial_goals" data-id="{{ fin_goal.id }}">
+                                        <img src="{% static 'images/edit_icon_2.png' %}" alt="Иконка редактирования" class="icon_1">
+                                    </a>
+
+                                    <a href="#" title="Удалить" onclick="confirmDelete('financial_goals', {{ fin_goal.id }});">
+                                        <img src="{% static 'images/delete_icon_3.png' %}" alt="Иконка удаления" class="icon_1">
+                                    </a>
+                                </td>
+                            </tr>
+                        <tr>
+                            <td colspan="2" class="header_1">
+                                Финансовая цель достигнута на {{ fin_goal.progress_value|floatformat }}%
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: {{ fin_goal.progress_value|floatformat:0 }}% ;"></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="custom_thead">Название цели</td>
+                            <td>{{ fin_goal.name }}</td>
+                        </tr>
+                        <tr>
+                            <td class="custom_thead">Необходимая сумма</td>
+                            <td>{{ fin_goal.target_amount }}</td>
+                        </tr>
+                        <tr>
+                            <td class="custom_thead">Имеющаяся сумма</td>
+                            <td>{{ fin_goal.current_amount }}</td>
+                        </tr>
+                        <tr>
+                            <td class="custom_thead">Дата создания цели</td>
+                            <td>{{ fin_goal.start_date }}</td>
+                        </tr>
+                        <tr>
+                            <td class="custom_thead">Срок цели</td>
+                            <td>{{ fin_goal.end_date|default:"Срок завершения не определен" }}</td>
+                        </tr>
+                        <tr>
+                            <td class="custom_thead">Комментарии</td>
+                            <td>{{ fin_goal.comments|default:"Нет комментария" }}</td>
+                        </tr>
+                        <tr>
+                            <td class="custom_thead">Процесс достижения цели</td>
+                            <td style="display:flex; gap: 20px">
+                                <a href="#" class="toggle-list" data-id="{{ fin_goal.id }}">
+                                    <img src="{% static 'images/icon_watch_list.png' %}" alt="Иконка просмотра внесенных сумм" class="icon_4">
+                                </a>
+                                <a href="#" class="create_achieving_fin_goal" style="display: none;"
+                                    data-entity="achieving_financial_goals" data-id="{{ fin_goal.id }}">
+                                    <img src="{% static 'images/create_icon.png' %}" alt="Иконка создания" class="icon_4">
+                                </a>
+                            </td>
+                        </tr>
+                        {% if achieving_fin_goals|get_item:fin_goal %}
+                            {% for goal_achievement in achieving_fin_goals|get_item:fin_goal %}
+                                <tr class="list_achieving_fin_goal" data-id="{{ fin_goal.id }}" style="display: none;">
+                                    <td>
+                                        +
+                                        <span contenteditable="true" id="achieving_fin_goal_amount" data-id="{{ goal_achievement.id }}">
+                                            {{ goal_achievement.amount }}
+                                        </span>
+                                        за {{ goal_achievement.date }}
+                                    </td>
+                                    <td>
+                                        <a href="#" title="Удалить" onclick="confirmDelete('achieving_financial_goals', {{ goal_achievement.id }});">
+                                            <img src="{% static 'images/delete_icon.png' %}" alt="Иконка удаления" class="icon_4">
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr class="list_achieving_fin_goal" data-id="{{ fin_goal.id }}" style="display: none;">
+                            <td colspan="1">
+                            <td>Список пуст</td>
+                        </tr>
+                    {% endif %}
+                    </tbody>
+                </table>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="inner_container_3">
+                <p class="p_text" style="text-align: center">У вас пока нет ни одной финансовой цели!</p>
+            </div>
+        {% endif %}
+
+    </div>
+
+    <div id="editModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="editModalLabel">
+        {% include 'edit_modal.html' %}
+    </div>
+
+    <div id="createModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="createModalLabel">
+        {% include 'create_modal.html' %}
+    </div>
+
+{%  endblock %}
