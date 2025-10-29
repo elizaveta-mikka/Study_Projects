@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.even-row {
+  background-color: #C6DDEB; /* Цвет фона для четных строк */
+}
+
+.odd-row {
+  background-color: #AAC7D7; /* Цвет фона для нечетных строк */
+}
+
+.no-sort-highlight {
+    background-color: transparent !important; /* Уберите любой фон, чтобы не выделять */
+    color: inherit; /* Убедитесь, что цвет текста остается прежним */
+}
+
+.custom-container {
+    width: 90%;
+    margin: 0 auto;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 3px solid #AAC7D7;
+    background-color: #ffffff;
+}
+
+.custom-table {
+    border-radius: 8px;
+    background-color: transparent;
+}
+
+.centered-container { /* Используется */
+    text-align: center;
+    padding: 30px;
+    background-color: #ffffff;
+}
+
+.centered-button {
+    margin-bottom: 16px; /* Отступ снизу для кнопки */
+}
+
+.custom-icon {
+    font-size: 50px; /* Укажите нужный размер */
+}
+
+/* App.css */
+
+.container {
+  display: flex;
+  padding: 20px;
+}
+
+.sidebar {
+  width: 200px;
+  margin-right: 20px;
+}
+
+.menu {
+    width: 90%;
+    margin: 0 auto;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 3px solid #AAC7D7;
+    background-color: #ffffff;
+}
+
+.menu-item {
+    font-size: 18px !important; /* Пример изменения размера шрифта */
+}
+
+.menu-item a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.button_style_1 { /* Белая исп*/
+    margin: 10px !important;
+    font-size: 18px !important;
+    padding: 20px;
+}
+
+.button_style_2 { /* Цветная  исп*/
+    margin: 10px !important;
+    font-size: 18px !important;
+    padding: 20px;
+    background: #245B7B;
+}
+
+.button-container { /* исп */
+    margin: 15px;
+}
+
+.field-container { /* исп */
+    padding: 30px 30px 0 30px;
+}
+
+.field_style { /* исп */
+    font-size: 10px !important;
+}
+
+.userInfo {
+    font-size: 18px !important;
+    font-style: unset;
+    margin: 10px;
+}
